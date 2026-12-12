@@ -19,7 +19,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm install --no-audit --no-fund
+      - run: npm install --no-audit --no-fund --legacy-peer-deps
       - name: Build
         run: |
           # custom domain (public/CNAME) or user site -> "/", otherwise "/<repo>/"
