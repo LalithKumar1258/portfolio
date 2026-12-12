@@ -19,7 +19,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
+      - run: npm install --no-audit --no-fund
       - name: Build
         run: |
           # custom domain (public/CNAME) or user site -> "/", otherwise "/<repo>/"
