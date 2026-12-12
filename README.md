@@ -1,10 +1,20 @@
-# Lalith Kumar U — Make AI Do Real Work
+<div align="center">
+<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
+</div>
 
-Personal portfolio: AI engineering work in GenAI, agentic systems and data engineering.
-Static site (HTML/CSS/JS, no build step) — hosted on GitHub Pages.
+# Run and deploy your AI Studio app
 
-**Featured (shipped): AskCM** — a multi-agent analytics platform. Business data answers in under 10 minutes instead of ~2 hours, ~85% cheaper per question (₹2.75 → ₹0.44), 39/39 adversarial test queries refused.
+This contains everything you need to run your app locally.
 
-Run locally: `python -m http.server 8791` then open http://localhost:8791
+View your app in AI Studio: https://ai.studio/apps/60fffb68-ca3f-47e2-bd1c-fac75775d6fb
 
-Notes: all diagrams and the film are visualisations of real systems — no product screenshots, credentials or confidential data. The Multi-Agent Job Application Platform is labelled IN DEVELOPMENT.
+## Run Locally
+
+**Prerequisites:**  Node.js
+
+
+1. Install dependencies:
+   `npm install`
+2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
+3. Run the app:
+   `npm run dev`
