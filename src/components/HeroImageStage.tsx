@@ -84,7 +84,7 @@ export function HeroImageStage({ scrollProgress, onReady }: Props) {
     >
       <picture>
         <source media="(max-width: 767px)" srcSet="/assets/hero/hero-mobile.webp" />
-        <img
+        <img decoding="async"
           src="/assets/hero/hero-desktop.webp"
           alt="Hey, I'm Lalith Kumar. I build intelligent systems because apparently making life complicated wasn't enough. AI engineer exploring agents, automation, and everything in between."
           style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center', maxWidth: 'none' }}

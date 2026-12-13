@@ -335,9 +335,9 @@ export function MigrationValidationStage({
             >
               {/* Green halftone backdrop (same art as the screen) + tiny blue cursor dots */}
               <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[5]" style={{ filter: 'brightness(0.62) saturate(1.05)' }}>
-                <img src={SCENES[0].bgSrc} alt="" draggable={false} className="absolute inset-0 h-full w-full select-none object-cover" style={{ opacity: s1BgIn ? 1 : 0, transition: 'opacity 520ms ease-out' }} />
-                <img src={SCENES[1].bgSrc} alt="" draggable={false} className="absolute inset-0 h-full w-full select-none object-cover" style={{ opacity: s2BgAlpha }} />
-                <img src={SCENES[2].bgSrc} alt="" draggable={false} className="absolute inset-0 h-full w-full select-none object-cover" style={{ opacity: s3BgAlpha }} />
+                <img decoding="async" src={SCENES[0].bgSrc} alt="" draggable={false} className="absolute inset-0 h-full w-full select-none object-cover" style={{ opacity: s1BgIn ? 1 : 0, transition: 'opacity 520ms ease-out' }} />
+                <img decoding="async" src={SCENES[1].bgSrc} alt="" draggable={false} className="absolute inset-0 h-full w-full select-none object-cover" style={{ opacity: s2BgAlpha }} />
+                <img decoding="async" src={SCENES[2].bgSrc} alt="" draggable={false} className="absolute inset-0 h-full w-full select-none object-cover" style={{ opacity: s3BgAlpha }} />
               </div>
               <CursorDotField className="absolute inset-0 z-[6] h-full w-full" />
 
@@ -397,7 +397,7 @@ export function MigrationValidationStage({
                   opacity: 1,
                 }}
               >
-                <img
+                <img decoding="async"
                   src={SCENES[0].bgSrc}
                   alt=""
                   aria-hidden="true"
@@ -410,7 +410,7 @@ export function MigrationValidationStage({
                     transition: 'opacity 520ms ease-out, transform 820ms cubic-bezier(0.16, 1, 0.3, 1)',
                   }}
                 />
-                <img
+                <img decoding="async"
                   src={SCENES[1].bgSrc}
                   alt=""
                   aria-hidden="true"
@@ -419,7 +419,7 @@ export function MigrationValidationStage({
                   className="absolute inset-0 h-full w-full select-none object-cover will-change-opacity"
                   style={{ opacity: s2BgAlpha }}
                 />
-                <img
+                <img decoding="async"
                   src={SCENES[2].bgSrc}
                   alt=""
                   aria-hidden="true"
@@ -459,7 +459,7 @@ export function MigrationValidationStage({
                         'linear-gradient(90deg, transparent 0%, black 3.5%, black 96.5%, transparent 100%)',
                     }}
                   >
-                    <img
+                    <img decoding="async"
                       src={SCENES[0].charSrc}
                       alt={SCENES[0].charAlt}
                       draggable={false}
@@ -489,7 +489,7 @@ export function MigrationValidationStage({
                         'linear-gradient(90deg, transparent 0%, black 3.5%, black 96.5%, transparent 100%)',
                     }}
                   >
-                    <img
+                    <img decoding="async"
                       src={SCENES[1].charSrc}
                       alt={SCENES[1].charAlt}
                       draggable={false}
@@ -519,7 +519,7 @@ export function MigrationValidationStage({
                         'linear-gradient(90deg, transparent 0%, black 3.5%, black 96.5%, transparent 100%)',
                     }}
                   >
-                    <img
+                    <img decoding="async"
                       src={SCENES[2].charSrc}
                       alt={SCENES[2].charAlt}
                       draggable={false}

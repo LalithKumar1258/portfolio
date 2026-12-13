@@ -480,7 +480,7 @@ export function FolderRevealStage({
             </div>
 
             {/* Exact Studio Cutout of Extended Forearm + Hand Holding Glowing Blue Folder */}
-            <img
+            <img decoding="async"
               src={HAND_FOLDER_URL}
               alt="Hand holding glowing blue project folder"
               draggable={false}

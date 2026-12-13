@@ -510,7 +510,7 @@ export function StormLandscapeStage({
       }}
     >
       {/* Layer 0 (Static Fallback): Ensures storm sky is visible immediately even before or without WebGL2 */}
-      <img
+      <img decoding="async"
         src={SKY_BASE_URL}
         alt=""
         aria-hidden="true"
@@ -537,7 +537,7 @@ export function StormLandscapeStage({
         aria-hidden="true"
         className="pointer-events-none absolute top-1/2 left-1/2 z-30 will-change-transform"
       >
-        <img
+        <img decoding="async"
           ref={grassImgRef}
           src={GRASS_FG_URL}
           alt=""

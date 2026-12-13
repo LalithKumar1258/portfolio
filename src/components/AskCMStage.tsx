@@ -1179,7 +1179,7 @@ export function AskCMStage({
                     }}
                   >
                     <div ref={s1DocParallaxRef} className="h-full w-full will-change-transform">
-                      <img
+                      <img decoding="async"
                         src={S1_DOC.src}
                         alt="AskCM document stack"
                         draggable={false}
@@ -1220,7 +1220,7 @@ export function AskCMStage({
                           }}
                           className="h-full w-full will-change-transform"
                         >
-                          <img
+                          <img decoding="async"
                             src={hand.src}
                             alt={`Reaching hand ${idx + 1}`}
                             draggable={false}
@@ -1251,7 +1251,7 @@ export function AskCMStage({
                     }}
                   >
                     <div ref={s1GuyParallaxRef} className="h-full w-full will-change-transform">
-                      <img
+                      <img decoding="async"
                         src={S1_GUY.src}
                         alt="Analyst holding AskCM stack"
                         draggable={false}
@@ -1319,7 +1319,7 @@ export function AskCMStage({
                         height: `${S2_FRAME.heightPct}%`,
                       }}
                     >
-                      <img
+                      <img decoding="async"
                         src={S2_FRAME.skySrc}
                         alt="Blue sky inside wooden frame"
                         draggable={false}
@@ -1370,7 +1370,7 @@ export function AskCMStage({
                               }}
                               className="h-full w-full will-change-transform"
                             >
-                              <img
+                              <img decoding="async"
                                 src={hand.backSrc}
                                 alt=""
                                 draggable={false}
@@ -1401,7 +1401,7 @@ export function AskCMStage({
                         height: `${S2_FRAME.heightPct}%`,
                       }}
                     >
-                      <img
+                      <img decoding="async"
                         src={S2_FRAME.frameSrc}
                         alt="Wooden terracotta frame"
                         draggable={false}
@@ -1441,7 +1441,7 @@ export function AskCMStage({
                           }}
                           className="h-full w-full will-change-transform"
                         >
-                          <img
+                          <img decoding="async"
                             src={hand.frontSrc}
                             alt={`Corner hand ${hand.id}`}
                             draggable={false}
@@ -1508,7 +1508,7 @@ export function AskCMStage({
                       height: `${S3_WINDOW.heightPct}%`,
                     }}
                   >
-                    <img
+                    <img decoding="async"
                       src={S3_WINDOW.src}
                       alt="Arched sunset window"
                       draggable={false}
@@ -1552,7 +1552,7 @@ export function AskCMStage({
                             : 'transform 820ms cubic-bezier(0.18, 0.9, 0.22, 1), opacity 520ms ease-out',
                         }}
                       >
-                        <img
+                        <img decoding="async"
                           src={S3_CLOCK.backSrc}
                           alt=""
                           draggable={false}
@@ -1565,7 +1565,7 @@ export function AskCMStage({
                           drainProgressRef={s3DrainRef}
                         />
 
-                        <img
+                        <img decoding="async"
                           src={S3_CLOCK.frontSrc}
                           alt="Tilted sand clock"
                           draggable={false}
@@ -1588,7 +1588,7 @@ export function AskCMStage({
                     }}
                   >
                     <div ref={s3HandParallaxRef} className="h-full w-full will-change-transform">
-                      <img
+                      <img decoding="async"
                         src={S3_HAND.src}
                         alt="Golden hand touching sand clock"
                         draggable={false}
@@ -1657,7 +1657,7 @@ export function AskCMStage({
                     }}
                   >
                     <div ref={s4PaperParallaxRef} className="relative h-full w-full will-change-transform">
-                      <img
+                      <img decoding="async"
                         src={S4_PAPER.src}
                         alt="Clean blank prediction paper inside fortune cookie"
                         draggable={false}
@@ -1689,7 +1689,7 @@ export function AskCMStage({
                     }}
                   >
                     <div ref={s4LeftParallaxRef} className="h-full w-full will-change-transform">
-                      <img
+                      <img decoding="async"
                         src={S4_LEFT.src}
                         alt="Left hand pulling fortune cookie open"
                         draggable={false}
@@ -1723,7 +1723,7 @@ export function AskCMStage({
                     }}
                   >
                     <div ref={s4RightParallaxRef} className="h-full w-full will-change-transform">
-                      <img
+                      <img decoding="async"
                         src={S4_RIGHT.src}
                         alt="Right hand pulling fortune cookie open"
                         draggable={false}

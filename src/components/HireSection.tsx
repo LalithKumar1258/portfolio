@@ -82,7 +82,7 @@ export function HireSection() {
       {/* HIRE ME hero */}
       <div className="relative z-[1] flex justify-center pt-[16dvh] md:pt-[26dvh] [container-type:inline-size]">
         <div className="relative overflow-hidden" style={{ aspectRatio: narrow ? '1 / 0.96' : '1470 / 727', width: narrow ? '100vw' : 'min(74vw, 130dvh)', containerType: 'inline-size' }}>
-          <img
+          <img decoding="async"
             src="/assets/hire/hire.webp"
             alt="Lalith holding a red pill and a blue pill under a glowing HIRE ME sign"
             className="absolute left-0 w-full select-none"

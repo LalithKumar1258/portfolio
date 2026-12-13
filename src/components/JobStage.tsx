@@ -198,7 +198,7 @@ export function JobStage({ project, originRect, getOriginRect, onClose }: JobSta
                     className="relative w-full overflow-hidden bg-black [container-type:size]"
                     style={{ aspectRatio: '1.95 / 1', borderRadius: '2.4cqw' }}
                   >
-                    <img
+                    <img decoding="async"
                       src="/assets/job/agents.webp"
                       alt="Seven AI agents seated in a row"
                       className="absolute inset-0 h-full w-full object-cover"

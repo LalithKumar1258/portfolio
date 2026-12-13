@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { KineticTextReveal } from './KineticTextReveal';
 
 interface Group {
@@ -16,7 +16,7 @@ const GROUPS: Group[] = [
     title: 'Languages',
     color: '#d3a46c',
     ink: '#7a5426',
-    items: ['Python', 'SQL', 'R'],
+    items: ['Python', 'SQL'],
   },
   {
     tab: 'GENAI / AGENTS',
@@ -29,6 +29,8 @@ const GROUPS: Group[] = [
       'Prompt Engineering',
       'Text-to-SQL',
       'Multi-Agent Orchestration',
+      'Harness Engineering',
+      'Context Engineering',
       'MCP',
       'LibreChat',
       'Structured Outputs',
@@ -50,21 +52,21 @@ const GROUPS: Group[] = [
     title: 'Data Engineering',
     color: '#3f9d3a',
     ink: '#d9f2c4',
-    items: ['PostgreSQL', 'ClickHouse', 'SQLite', 'SQLGlot', 'CDC', 'ETL Pipelines', 'Data Warehousing', 'pandas', 'SQLAlchemy', 'AWS S3'],
+    items: ['PostgreSQL', 'ClickHouse', 'CDC', 'ETL Pipelines', 'Data Warehousing', 'pandas', 'AWS S3'],
   },
   {
     tab: 'BACKEND & TOOLS',
     title: 'Backend and Tools',
     color: '#e9b949',
     ink: '#8a5d10',
-    items: ['FastAPI', 'React', 'Streamlit', 'Docker', 'NGINX', 'Microsoft Graph API', 'Git', 'GitLab'],
+    items: ['FastAPI', 'Streamlit', 'Docker', 'NGINX', 'Git', 'GitLab'],
   },
   {
     tab: 'ML / MLOPS',
     title: 'ML / MLOps',
     color: '#e8803c',
     ink: '#7d3512',
-    items: ['PyTorch', 'TensorFlow', 'scikit-learn', 'XGBoost', 'MLflow', 'Model Monitoring'],
+    items: ['XGBoost', 'MLflow', 'Model Monitoring'],
   },
 ];
 
@@ -123,6 +125,8 @@ export function SkillsStage({ t, lift = 0 }: SkillsStageProps) {
     mq.addEventListener('change', on);
     return () => mq.removeEventListener('change', on);
   }, []);
+  const swipe = useRef<{ x: number; y: number } | null>(null);
+  const step = (d: number) => setActive((a) => (((a ?? 0) + d) % GROUPS.length + GROUPS.length) % GROUPS.length);
   const shown = t > 0 ? 1 : 0;
   const rise = 1 - (1 - Math.min(1, t)) ** 3;
   const live = t > 0.9;
@@ -131,14 +135,14 @@ export function SkillsStage({ t, lift = 0 }: SkillsStageProps) {
   }, [narrow, t, active]);
   // phones: bigger chip text, drawn inside the card like on desktop; the view zooms onto the open card
   // phones: lift the card higher so its whole face (all chips) clears the box rim
-  const cardLift = (k: number) => (narrow ? Math.round(LIFTS[k] * 1.5) : LIFTS[k]);
-  const fs = narrow ? 24 : FS;
-  const rowH = narrow ? 46 : 38;
-  const chipH = narrow ? 40 : 31;
+  const cardLift = (k: number) => (narrow ? Math.round(LIFTS[k] * 2.05) : LIFTS[k]);
+  const fs = narrow ? 25 : FS;
+  const rowH = narrow ? 41 : 38;
+  const chipH = narrow ? 37 : 31;
   const chips = useMemo(() => GROUPS.map((g) => layoutChips(g.items, CARD_W - 64, fs, rowH)), [fs, rowH]);
   const ao = cardOrigin(active ?? 0);
   const viewBox = narrow
-    ? `${(ao.x - 28).toFixed(0)} ${(ao.y - cardLift(active ?? 0) - 24).toFixed(0)} 676 ${(830 - (ao.y - cardLift(active ?? 0) - 24)).toFixed(0)}`
+    ? `${(ao.x - 92).toFixed(0)} ${(ao.y - cardLift(active ?? 0) - 40).toFixed(0)} 810 ${(850 - (ao.y - cardLift(active ?? 0) - 40)).toFixed(0)}`
     : '60 90 1100 750';
 
   const tabPath = (k: number) => {
@@ -152,6 +156,17 @@ export function SkillsStage({ t, lift = 0 }: SkillsStageProps) {
       className="fixed inset-0 z-[35] overflow-hidden"
       style={{ opacity: shown, transform: `translate3d(0, calc(${((1 - rise) * 105).toFixed(2)}dvh - ${lift}px), 0)`, pointerEvents: live ? 'auto' : 'none', visibility: shown < 0.01 ? 'hidden' : 'visible' }}
       onPointerLeave={() => !narrow && setActive(null)}
+      onTouchStart={(e) => {
+        swipe.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      }}
+      onTouchEnd={(e) => {
+        const s0 = swipe.current;
+        swipe.current = null;
+        if (!narrow || !s0) return;
+        const dx = e.changedTouches[0].clientX - s0.x;
+        const dy = e.changedTouches[0].clientY - s0.y;
+        if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.4) step(dx < 0 ? 1 : -1);
+      }}
     >
 
       <div className="pointer-events-none absolute top-[7dvh] left-[5vw] z-10 max-w-[90vw] md:max-w-[30vw]">
@@ -191,6 +206,17 @@ export function SkillsStage({ t, lift = 0 }: SkillsStageProps) {
                 {g.title}
               </button>
             ))}
+          </div>
+          <div className="mt-3 flex items-center justify-between rounded-full border border-white/20 bg-white/[0.06] px-1.5 py-1">
+            <button type="button" aria-label="Previous card" onClick={() => step(-1)} className="grid size-9 place-items-center rounded-full text-lg text-white active:bg-white/15">
+              ‹
+            </button>
+            <span className="font-mono text-[11px] tracking-[0.18em] text-white/80 uppercase">
+              {(active ?? 0) + 1} / {GROUPS.length} · swipe or tap
+            </span>
+            <button type="button" aria-label="Next card" onClick={() => step(1)} className="grid size-9 place-items-center rounded-full text-lg text-white active:bg-white/15">
+              ›
+            </button>
           </div>
         </div>
       )}
@@ -299,7 +325,7 @@ export function SkillsStage({ t, lift = 0 }: SkillsStageProps) {
                   >
                     {String(g.items.length).padStart(2, '0')} ITEMS
                   </text>
-                  <g transform="translate(32 126)">
+                  <g transform={`translate(32 ${narrow ? 112 : 126})`}>
                     {chips[k].map((c, i) => (
                       <g
                         key={c.t}

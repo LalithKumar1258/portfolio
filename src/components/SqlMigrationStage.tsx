@@ -561,7 +561,7 @@ export function SqlMigrationStage({
                         height: `${S1_WING_LEFT.heightPct}%`,
                       }}
                     >
-                      <img
+                      <img decoding="async"
                         src={S1_WING_LEFT.src}
                         alt=""
                         aria-hidden="true"
@@ -585,7 +585,7 @@ export function SqlMigrationStage({
                         height: `${S1_WING_RIGHT.heightPct}%`,
                       }}
                     >
-                      <img
+                      <img decoding="async"
                         src={S1_WING_RIGHT.src}
                         alt=""
                         aria-hidden="true"
@@ -613,7 +613,7 @@ export function SqlMigrationStage({
                       }}
                     >
                       <div ref={s1BackGuyParallaxRef} className="h-full w-full will-change-transform">
-                        <img
+                        <img decoding="async"
                           src={S1_BACK_GUY.src}
                           alt="Surprised scholar peering behind the laptop"
                           draggable={false}
@@ -643,7 +643,7 @@ export function SqlMigrationStage({
                       }}
                     >
                       <div ref={s1LaptopParallaxRef} className="h-full w-full will-change-transform">
-                        <img
+                        <img decoding="async"
                           src={S1_LAPTOP.src}
                           alt="MacBook on parchment with wax seals"
                           draggable={false}
@@ -674,7 +674,7 @@ export function SqlMigrationStage({
                       }}
                     >
                       <div ref={s1RightGuyParallaxRef} className="h-full w-full will-change-transform">
-                        <img
+                        <img decoding="async"
                           src={S1_RIGHT_GUY.src}
                           alt="Scholar in orange robe pointing at PostgreSQL to ClickHouse migration"
                           draggable={false}
@@ -705,7 +705,7 @@ export function SqlMigrationStage({
                       }}
                     >
                       <div ref={s1LeftGuyParallaxRef} className="h-full w-full will-change-transform">
-                        <img
+                        <img decoding="async"
                           src={S1_LEFT_GUY.src}
                           alt="Scholar holding the laptop with Migration progress callouts"
                           draggable={false}
@@ -736,7 +736,7 @@ export function SqlMigrationStage({
                       }}
                     >
                       <div ref={s1BooksLeftParallaxRef} className="h-full w-full will-change-transform">
-                        <img
+                        <img decoding="async"
                           src={S1_BOOKS_LEFT.src}
                           alt="Brass armillary sphere, leather books, and feather quill"
                           draggable={false}
@@ -767,7 +767,7 @@ export function SqlMigrationStage({
                       }}
                     >
                       <div ref={s1BooksRightParallaxRef} className="h-full w-full will-change-transform">
-                        <img
+                        <img decoding="async"
                           src={S1_BOOKS_RIGHT.src}
                           alt="Open planetary motion book, brass compass, and star chart"
                           draggable={false}
@@ -800,7 +800,7 @@ export function SqlMigrationStage({
                     >
                       <div ref={s1GlowParallaxRef} className="h-full w-full will-change-transform">
                         <div ref={s1GlowPulseRef} className="h-full w-full">
-                          <img
+                          <img decoding="async"
                             src={S1_GLOW.src}
                             alt=""
                             aria-hidden="true"
@@ -883,7 +883,7 @@ export function SqlMigrationStage({
                     }}
                   >
                     <div ref={s2MeadowParallaxRef} className="h-full w-full will-change-transform">
-                      <img
+                      <img decoding="async"
                         src={S2_MEADOW_SRC}
                         alt=""
                         aria-hidden="true"
@@ -917,7 +917,7 @@ export function SqlMigrationStage({
                       ref={s2PeopleParallaxRef}
                       className="relative flex h-full w-full items-end justify-center will-change-transform"
                     >
-                      <img
+                      <img decoding="async"
                         src={S2_PEOPLE_SRC}
                         alt="Three seated figures with OpenAI, ME, and Claude heads collaborating at a wooden table"
                         draggable={false}

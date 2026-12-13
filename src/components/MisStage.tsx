@@ -273,14 +273,14 @@ export function MisStage({ project, originRect, getOriginRect, onClose }: MisSta
                     className="relative aspect-[1183/681] w-full overflow-hidden bg-black [container-type:size]"
                     style={{ borderRadius: '2.4cqw' }}
                   >
-                    <img
+                    <img decoding="async"
                       src={TEAM_SRC}
                       alt="Four classical statues in yellow, red, green and blue robes studying a scroll"
                       draggable={false}
                       className="absolute inset-0 h-full w-full select-none object-cover"
                       style={{ opacity: sceneA }}
                     />
-                    <img
+                    <img decoding="async"
                       src={MULTI_SRC}
                       alt="Worker with a vintage monitor for a head and many arms juggling tasks in front of a laptop"
                       draggable={false}

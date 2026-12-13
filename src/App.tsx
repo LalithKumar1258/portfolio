@@ -1,19 +1,21 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
-import { AskCMStage } from './components/AskCMStage';
 import { FolderRevealStage } from './components/FolderRevealStage';
-import { MisStage } from './components/MisStage';
-import { MlopsStage } from './components/MlopsStage';
-import { JobStage } from './components/JobStage';
-import { MigrationValidationStage } from './components/MigrationValidationStage';
 import { PortfolioChrome } from './components/PortfolioOverlay';
 import { HireSection } from './components/HireSection';
 import { SkillsStage } from './components/SkillsStage';
-import { SqlMigrationStage } from './components/SqlMigrationStage';
 import { HeroImageStage } from './components/HeroImageStage';
 import type { PortfolioProject } from './data/projects';
+
+// Project screens load only when one is opened, so the first page weighs far less
+const AskCMStage = lazy(() => import('./components/AskCMStage').then((m) => ({ default: m.AskCMStage })));
+const MisStage = lazy(() => import('./components/MisStage').then((m) => ({ default: m.MisStage })));
+const MlopsStage = lazy(() => import('./components/MlopsStage').then((m) => ({ default: m.MlopsStage })));
+const JobStage = lazy(() => import('./components/JobStage').then((m) => ({ default: m.JobStage })));
+const MigrationValidationStage = lazy(() => import('./components/MigrationValidationStage').then((m) => ({ default: m.MigrationValidationStage })));
+const SqlMigrationStage = lazy(() => import('./components/SqlMigrationStage').then((m) => ({ default: m.SqlMigrationStage })));
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -25,6 +27,7 @@ interface ActiveProjectState {
 export default function App() {
   const scrollTrackRef = useRef<HTMLDivElement | null>(null);
   const lenisRef = useRef<Lenis | null>(null);
+  const projectOpenRef = useRef(false);
   const cursorRef = useRef({ x: 0, y: 0 });
   const iconRectGetterRef = useRef<((projectId: string) => DOMRect | null) | null>(null);
 
@@ -64,6 +67,7 @@ export default function App() {
 
   // Pause smooth scrolling cleanly while Screen 2.1 is open so Page 02 doesn't drift underneath
   useEffect(() => {
+    projectOpenRef.current = Boolean(activeProject);
     const lenis = lenisRef.current;
     if (activeProject) {
       lenis?.stop();
@@ -134,28 +138,96 @@ export default function App() {
       start: 'top top',
       end: 'bottom bottom',
       scrub: true,
-      onUpdate: (self) => {
-        setScrollProgress(self.progress);
-      },
     });
 
-    const syncNativeScroll = () => {
-      // Pages 01-02 live inside the track; Page 03 (Skills) scrolls in after it
-      const trackMax = Math.max(track.offsetHeight - window.innerHeight, 1);
-      setScrollProgress(Math.min(1, Math.max(0, window.scrollY / trackMax)));
+    // One state flush per frame, values rounded so React only re-renders when something visibly changed
+    const q = (v: number) => Math.round(v * 1000) / 1000;
+    const trackMaxNow = () => Math.max(track.offsetHeight - window.innerHeight, 1);
+    let syncRaf = 0;
+    const runSync = () => {
+      syncRaf = 0;
+      const trackMax = trackMaxNow();
+      const y = window.scrollY;
+      setScrollProgress(q(Math.min(1, Math.max(0, y / trackMax))));
       const hireEl = document.getElementById('page-04-hire');
-      const hireTop = hireEl ? hireEl.getBoundingClientRect().top + window.scrollY : Infinity;
-      setSkillsLift(Math.max(0, window.scrollY - (hireTop - window.innerHeight)));
+      const hireTop = hireEl ? hireEl.getBoundingClientRect().top + y : Infinity;
+      setSkillsLift(Math.round(Math.max(0, y - (hireTop - window.innerHeight))));
       // handoff: icons return to the folder, the hand leaves, then the skills box rises
-      const ex = Math.min(1, Math.max(0, (window.scrollY - trackMax) / (window.innerHeight * 1.3)));
-      setExitT(ex);
-      setSkillsT(Math.min(1, Math.max(0, (ex - 0.4) / 0.6)));
+      const ex = Math.min(1, Math.max(0, (y - trackMax) / (window.innerHeight * 1.3)));
+      setExitT(q(ex));
+      setSkillsT(q(Math.min(1, Math.max(0, (ex - 0.4) / 0.6))));
     };
-    syncNativeScroll();
+    const syncNativeScroll = () => {
+      if (!syncRaf) syncRaf = requestAnimationFrame(runSync);
+    };
+    runSync();
     window.addEventListener('scroll', syncNativeScroll, { passive: true });
     window.addEventListener('resize', syncNativeScroll, { passive: true });
 
+    // One gesture moves between screen 1 and screen 2: any scroll down from the top glides straight to the folder
+    // screen, and any scroll up from there glides back. (Everything after the folder scrolls normally.)
+    let snapping = false;
+    const goTo = (y: number) => {
+      snapping = true;
+      lenis.scrollTo(y, {
+        duration: 1.3,
+        easing: (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2),
+        lock: true,
+        force: true,
+        onComplete: () => {
+          snapping = false;
+        },
+      });
+    };
+    const decide = (down: boolean) => {
+      const tm = trackMaxNow();
+      const y = window.scrollY;
+      if (down && y < tm - 4) return tm;
+      if (!down && y > 2 && y <= tm + 4) return 0;
+      return null;
+    };
+    const onSnapWheel = (e: WheelEvent) => {
+      if (projectOpenRef.current || Math.abs(e.deltaY) < 3) return;
+      if (snapping) {
+        e.preventDefault();
+        return;
+      }
+      const to = decide(e.deltaY > 0);
+      if (to !== null) {
+        e.preventDefault();
+        goTo(to);
+      }
+    };
+    let touchY = 0;
+    let touchHandled = false;
+    const onTouchStart = (e: TouchEvent) => {
+      touchY = e.touches[0].clientY;
+      touchHandled = false;
+    };
+    const onTouchMove = (e: TouchEvent) => {
+      if (projectOpenRef.current || (e.target as HTMLElement | null)?.closest?.('[role=dialog],[data-lenis-prevent]')) return;
+      if (snapping || touchHandled) {
+        if (e.cancelable) e.preventDefault();
+        return;
+      }
+      const dy = touchY - e.touches[0].clientY;
+      if (Math.abs(dy) < 10) return;
+      const to = decide(dy > 0);
+      if (to !== null && e.cancelable) {
+        e.preventDefault();
+        touchHandled = true;
+        goTo(to);
+      }
+    };
+    window.addEventListener('wheel', onSnapWheel, { passive: false });
+    window.addEventListener('touchstart', onTouchStart, { passive: true });
+    window.addEventListener('touchmove', onTouchMove, { passive: false });
+
     return () => {
+      window.removeEventListener('wheel', onSnapWheel);
+      window.removeEventListener('touchstart', onTouchStart);
+      window.removeEventListener('touchmove', onTouchMove);
+      cancelAnimationFrame(syncRaf);
       window.removeEventListener('scroll', syncNativeScroll);
       window.removeEventListener('resize', syncNativeScroll);
       trigger.kill();
@@ -168,7 +240,7 @@ export default function App() {
   const handleJumpToSection = useCallback((section: 'landing' | 'intro' | 'folder') => {
     const trackEl = scrollTrackRef.current;
     const maxScroll = Math.max((trackEl?.offsetHeight ?? document.documentElement.scrollHeight) - window.innerHeight, 1);
-    const targetFrac = section === 'landing' ? 0 : section === 'intro' ? 0.28 : 0.99;
+    const targetFrac = section === 'landing' ? 0 : 1;
     const targetY = Math.round(maxScroll * targetFrac);
     if (lenisRef.current) {
       lenisRef.current.scrollTo(targetY, { duration: 1.5 });
@@ -205,6 +277,7 @@ export default function App() {
         onOpenProject={handleOpenProject}
       />
 
+      <Suspense fallback={null}>
       {/* Screen 2.1: AskCM — Physical 3D Document Fold Open/Close + 4-Scene Parallax + Scroll-to-Close */}
       {activeProject && activeProject.project.id === 'askcm' && (
         <AskCMStage
@@ -273,6 +346,8 @@ export default function App() {
       {!activeProject && <SkillsStage t={skillsT} lift={skillsLift} />}
 
       {/* Graceful initial obsidian veil until the 2720x1530 sky texture binds */}
+      </Suspense>
+
       {!sceneReady && (
         <div
           aria-hidden="true"
@@ -296,12 +371,12 @@ export default function App() {
       >
         <section
           id="page-01-storm-landscape"
-          className="h-[310vh] w-full"
+          className="h-[150vh] w-full"
           aria-label="Page 01 Storm Landscape and Rising Introduction"
         />
         <section
           id="page-02-folder-archive"
-          className="h-[270vh] w-full"
+          className="h-[120vh] w-full"
           aria-label="Page 02 Hand Holding Folder and Folded Project Icons"
         />
       </div>
