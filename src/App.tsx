@@ -8,11 +8,11 @@ import { MisStage } from './components/MisStage';
 import { MlopsStage } from './components/MlopsStage';
 import { JobStage } from './components/JobStage';
 import { MigrationValidationStage } from './components/MigrationValidationStage';
-import { PortfolioChrome, RisingHeroContent } from './components/PortfolioOverlay';
+import { PortfolioChrome } from './components/PortfolioOverlay';
 import { HireSection } from './components/HireSection';
 import { SkillsStage } from './components/SkillsStage';
 import { SqlMigrationStage } from './components/SqlMigrationStage';
-import { StormLandscapeStage } from './components/StormLandscapeStage';
+import { HeroImageStage } from './components/HeroImageStage';
 import type { PortfolioProject } from './data/projects';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -193,13 +193,7 @@ export default function App() {
     <div className="relative min-h-screen w-full overflow-x-clip bg-[#030407] text-white">
       {/* Page 01: Dynamic 3D Storm Landscape (Sky-Only WebGL2 + Single Foreground Grassland,
           Hover-Interactive Kinetic Type Reveal rising from behind the hills, smooth darkening into night) */}
-      <StormLandscapeStage
-        scrollProgress={scrollProgress}
-        cursorRef={cursorRef}
-        onReady={handleStageReady}
-      >
-        <RisingHeroContent scrollProgress={scrollProgress} />
-      </StormLandscapeStage>
+      <HeroImageStage scrollProgress={scrollProgress} onReady={handleStageReady} />
 
       {/* Page 02: Analog-Grain Dark Stage + Parallax Hand Holding Folder + 8 Minimal Folded Project Icons */}
       <FolderRevealStage

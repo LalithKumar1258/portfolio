@@ -197,7 +197,7 @@ export function PortfolioChrome({ scrollProgress, onJumpToSection }: PortfolioCh
             iconPosition="end"
             className="font-mono text-xs tracking-wider text-white"
           >
-            {scrollProgress < 0.16 ? 'Reveal' : 'Next'}
+            {scrollProgress < 0.16 ? 'Scroll' : 'Next'}
           </GlassButton>
         ) : (
           <GlassButton
