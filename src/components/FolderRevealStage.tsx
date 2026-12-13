@@ -394,6 +394,16 @@ export function FolderRevealStage({
         }}
       />
 
+      {/* hint, top-left */}
+      <p
+        aria-hidden={!iconsInteractive}
+        className="pointer-events-none absolute top-5 left-5 z-30 max-w-[70vw] font-mono text-[11px] tracking-[0.2em] text-white/70 uppercase transition-opacity duration-500 sm:top-8 sm:left-9 sm:text-xs"
+        style={{ opacity: iconsInteractive ? 1 : 0 }}
+      >
+        <span className="mr-2 inline-block size-1.5 animate-pulse rounded-full bg-[#58b8ff] align-middle shadow-[0_0_10px_#58b8ff]" />
+        Touch the icons to explore the projects
+      </p>
+
       {/* Tiny blue halftone dots that light up along the cursor path */}
       <CursorDotField className="absolute inset-0 h-full w-full" />
 

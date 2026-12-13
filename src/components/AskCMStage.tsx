@@ -1280,7 +1280,7 @@ export function AskCMStage({
                ══════════════════════════════════════════════════════════════ */}
             <div
               aria-hidden={s2Opacity < 0.02}
-              className="pointer-events-none absolute inset-0 flex items-center justify-center"
+              className="pointer-events-none absolute inset-0 flex items-start justify-center pt-[56px] landscape:items-center landscape:pt-0"
               style={{
                 opacity: s2Opacity,
                 transform: `translate3d(0, ${s2GlideY.toFixed(3)}vh, 0)`,
@@ -1473,7 +1473,7 @@ export function AskCMStage({
                ══════════════════════════════════════════════════════════════ */}
             <div
               aria-hidden={s3Opacity < 0.02}
-              className="pointer-events-none absolute inset-0 flex items-center justify-center"
+              className="pointer-events-none absolute inset-0 flex items-start justify-center pt-[56px] landscape:items-center landscape:pt-0"
               style={{
                 opacity: s3Opacity,
                 transform: `translate3d(0, ${s3GlideY.toFixed(3)}vh, 0)`,
@@ -1618,7 +1618,7 @@ export function AskCMStage({
                ══════════════════════════════════════════════════════════════ */}
             <div
               aria-hidden={s4Opacity < 0.02}
-              className="pointer-events-none absolute inset-0 flex items-center justify-center"
+              className="pointer-events-none absolute inset-0 flex items-start justify-center pt-[56px] landscape:items-center landscape:pt-0"
               style={{
                 opacity: s4Opacity,
                 transform: `translate3d(0, ${s4GlideY.toFixed(3)}vh, 0)`,

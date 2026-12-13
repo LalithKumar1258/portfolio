@@ -275,7 +275,7 @@ export function MlopsStage({ project, originRect, getOriginRect, onClose }: Mlop
                 ]}
               />
 
-              <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center px-2 py-10 sm:px-6">
+              <div className="pointer-events-none absolute inset-0 z-10 flex items-start justify-center px-2 pt-[56px] pb-10 landscape:items-center landscape:py-10 sm:px-6">
                 <AskCMTv
                   label="PIPELINE"
                   className="w-[96vw] max-w-[1500px] landscape:w-[min(64vw,130dvh)] landscape:translate-x-[15vw]"

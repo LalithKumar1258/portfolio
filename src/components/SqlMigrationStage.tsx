@@ -524,7 +524,7 @@ export function SqlMigrationStage({
 
               <div
                 aria-hidden={s1Opacity < 0.02}
-                className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden px-2 py-10 sm:px-6"
+                className="pointer-events-none absolute inset-0 flex items-start justify-center overflow-hidden px-2 pt-[56px] pb-10 landscape:items-center landscape:py-10 sm:px-6"
                 style={{
                   opacity: s1Opacity,
                   transform: `translate3d(0, ${s1GlideY.toFixed(3)}vh, 0)`,
@@ -831,7 +831,7 @@ export function SqlMigrationStage({
                  ══════════════════════════════════════════════════════════════ */}
               <div
                 aria-hidden={peopleOpacity < 0.02}
-                className="pointer-events-none absolute inset-0 flex items-center justify-center px-2 py-10 sm:px-6"
+                className="pointer-events-none absolute inset-0 flex items-start justify-center px-2 pt-[56px] pb-10 landscape:items-center landscape:py-10 sm:px-6"
                 style={{
                   opacity: peopleOpacity,
                   perspective: '1600px',

@@ -71,7 +71,7 @@ export function KineticTextReveal({
   style,
   as: Tag = 'div',
 }: KineticTextRevealProps) {
-  const speed = speedProp * 3.2; // faster than the original pacing
+  const speed = speedProp * 2.4; // faster than the original pacing
   const [reducedMotion, setReducedMotion] = useState(false);
   const [isIn, setIsIn] = useState(false);
   const [instantReset, setInstantReset] = useState(false);
