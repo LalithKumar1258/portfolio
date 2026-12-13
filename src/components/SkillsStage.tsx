@@ -84,15 +84,15 @@ function cardOrigin(k: number) {
   return { x, y };
 }
 
-function layoutChips(items: string[], maxW: number) {
+function layoutChips(items: string[], maxW: number, fs = FS, rowH = 38) {
   const out: { t: string; x: number; y: number; w: number }[] = [];
   let x = 0;
   let y = 0;
   for (const t of items) {
-    const w = t.length * FS * 0.56 + 24;
+    const w = t.length * fs * 0.56 + 24;
     if (x + w > maxW) {
       x = 0;
-      y += 38;
+      y += rowH;
     }
     out.push({ t, x, y, w });
     x += w + 8;
@@ -129,7 +129,17 @@ export function SkillsStage({ t, lift = 0 }: SkillsStageProps) {
   useEffect(() => {
     if (narrow && t > 0.9 && active === null) setActive(0);
   }, [narrow, t, active]);
-  const chips = useMemo(() => GROUPS.map((g) => layoutChips(g.items, CARD_W - 64)), []);
+  // phones: bigger chip text, drawn inside the card like on desktop; the view zooms onto the open card
+  // phones: lift the card higher so its whole face (all chips) clears the box rim
+  const cardLift = (k: number) => (narrow ? Math.round(LIFTS[k] * 1.5) : LIFTS[k]);
+  const fs = narrow ? 24 : FS;
+  const rowH = narrow ? 46 : 38;
+  const chipH = narrow ? 40 : 31;
+  const chips = useMemo(() => GROUPS.map((g) => layoutChips(g.items, CARD_W - 64, fs, rowH)), [fs, rowH]);
+  const ao = cardOrigin(active ?? 0);
+  const viewBox = narrow
+    ? `${(ao.x - 28).toFixed(0)} ${(ao.y - cardLift(active ?? 0) - 24).toFixed(0)} 676 ${(830 - (ao.y - cardLift(active ?? 0) - 24)).toFixed(0)}`
+    : '60 90 1100 750';
 
   const tabPath = (k: number) => {
     const tx = 18 + k * 56;
@@ -160,7 +170,7 @@ export function SkillsStage({ t, lift = 0 }: SkillsStageProps) {
           delayMs={120}
           className="font-display mt-2.5 text-[clamp(1.6rem,3vw,2.9rem)] leading-[1.08] font-semibold tracking-[0.02em] text-white"
         />
-        <p className="mt-3 font-sans text-[13px] text-white/50">{narrow ? 'Tap a tab to open its card.' : 'Hover a tab. The card rises.'}</p>
+        <p className="mt-3 font-sans text-[13px] text-white/50">{narrow ? 'Pick a group to open its card.' : 'Hover a tab. The card rises.'}</p>
       </div>
 
       {narrow && (
@@ -182,13 +192,6 @@ export function SkillsStage({ t, lift = 0 }: SkillsStageProps) {
               </button>
             ))}
           </div>
-          <div className="mt-3 flex flex-wrap gap-1.5">
-            {GROUPS[active ?? 0].items.map((it) => (
-              <span key={it} className="rounded-full border border-white/25 bg-white/[0.07] px-2.5 py-1 font-sans text-[12px] text-white">
-                {it}
-              </span>
-            ))}
-          </div>
         </div>
       )}
 
@@ -197,9 +200,9 @@ export function SkillsStage({ t, lift = 0 }: SkillsStageProps) {
         
       >
         <svg
-          viewBox="60 90 1100 750"
-          className="h-[100dvh] w-auto max-w-[100vw]"
-          style={{ overflow: 'visible' }}
+          viewBox={viewBox}
+          className={narrow ? 'w-screen h-auto' : 'h-[100dvh] w-auto max-w-[100vw]'}
+          style={{ overflow: narrow ? 'hidden' : 'visible' }}
           role="group"
           aria-label="Skills file box"
         >
@@ -248,7 +251,7 @@ export function SkillsStage({ t, lift = 0 }: SkillsStageProps) {
               <g key={g.tab} clipPath="url(#skAboveRim)">
               <g
                 style={{
-                  transform: `translateY(${isActive ? -LIFTS[k] : 0}px)`,
+                  transform: `translateY(${isActive ? -cardLift(k) : 0}px)`,
                   transition: 'transform 340ms cubic-bezier(0.2, 0.9, 0.25, 1.04)',
                   filter: isActive ? 'url(#skGlow)' : undefined,
                 }}
@@ -280,7 +283,7 @@ export function SkillsStage({ t, lift = 0 }: SkillsStageProps) {
                     fontSize="54"
                     letterSpacing="1.5"
                     fill={g.color === '#3f9d3a' ? '#eaf7da' : '#0f2a12'}
-                    style={{ opacity: isActive && !narrow ? 1 : 0, transition: 'opacity 160ms ease 60ms' }}
+                    style={{ opacity: isActive ? 1 : 0, transition: 'opacity 160ms ease 60ms' }}
                   >
                     {g.title}
                   </text>
@@ -292,7 +295,7 @@ export function SkillsStage({ t, lift = 0 }: SkillsStageProps) {
                     fontSize="15"
                     letterSpacing="2"
                     fill={g.color === '#3f9d3a' ? '#eaf7da' : '#0f2a12'}
-                    style={{ opacity: isActive && !narrow ? 0.7 : 0, transition: 'opacity 160ms ease 90ms' }}
+                    style={{ opacity: isActive ? 0.7 : 0, transition: 'opacity 160ms ease 90ms' }}
                   >
                     {String(g.items.length).padStart(2, '0')} ITEMS
                   </text>
@@ -301,7 +304,7 @@ export function SkillsStage({ t, lift = 0 }: SkillsStageProps) {
                       <g
                         key={c.t}
                         style={{
-                          opacity: isActive && !narrow ? 1 : 0,
+                          opacity: isActive ? 1 : 0,
                           transform: `translate(${c.x}px, ${c.y + (isActive ? 0 : 10)}px)`,
                           transition: isActive
                             ? `opacity 200ms ease ${60 + i * 10}ms, transform 260ms cubic-bezier(0.2,0.9,0.3,1) ${60 + i * 10}ms`
@@ -310,19 +313,19 @@ export function SkillsStage({ t, lift = 0 }: SkillsStageProps) {
                       >
                         <rect
                           width={c.w}
-                          height="31"
-                          rx="15.5"
+                          height={chipH}
+                          rx={chipH / 2}
                           fill={g.color === '#3f9d3a' ? 'rgba(234,247,218,0.16)' : 'rgba(8,30,12,0.13)'}
                           stroke={g.color === '#3f9d3a' ? 'rgba(234,247,218,0.7)' : 'rgba(8,30,12,0.6)'}
                           strokeWidth="1.6"
                         />
                         <text
                           x={c.w / 2}
-                          y="21"
+                          y={chipH / 2 + 7}
                           textAnchor="middle"
                           fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
                           fontWeight="600"
-                          fontSize={FS}
+                          fontSize={fs}
                           fill={g.color === '#3f9d3a' ? '#f1fae6' : '#0f2a12'}
                         >
                           {c.t}
@@ -355,7 +358,7 @@ export function SkillsStage({ t, lift = 0 }: SkillsStageProps) {
 
           {/* hit zones: the lifted card's face, then every tab strip on top */}
           {active !== null && (
-            <g transform={`translate(${cardOrigin(active).x} ${cardOrigin(active).y - LIFTS[active]}) skewY(${SKEW})`}>
+            <g transform={`translate(${cardOrigin(active).x} ${cardOrigin(active).y - cardLift(active)}) skewY(${SKEW})`}>
               <rect width={CARD_W} height="470" fill="transparent" onPointerEnter={() => setActive(active)} />
             </g>
           )}
